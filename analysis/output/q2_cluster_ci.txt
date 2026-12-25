@@ -1,0 +1,33 @@
+Cluster EPA/play with 95% CIs (n = team-seasons)
+Note: EPA was NOT one of the clustering variables, so testing EPA across clusters is not circular.
+
+            style   n     sd      epa      se     t_lo    t_hi    b_lo    b_hi
+1      Pass-first 150 0.0839  0.03920 0.00685  0.02567 0.05274  0.0209 0.05909
+2 Tempo / shotgun  26 0.0775  0.03477 0.01519  0.00348 0.06605 -0.0103 0.06720
+3     Run-leaning 144 0.0838 -0.00898 0.00699 -0.02279 0.00484 -0.0269 0.00943
+
+Tukey HSD (family-wise 95%):
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = epa ~ style, data = prof)
+
+$style
+                                    diff         lwr          upr     p adj
+Tempo / shotgun-Pass-first  -0.004437476 -0.04615064  0.037275685 0.9660029
+Run-leaning-Pass-first      -0.048179337 -0.07108780 -0.025270878 0.0000036
+Run-leaning-Tempo / shotgun -0.043741860 -0.08558320 -0.001900517 0.0380722
+
+
+With season fixed effects (lm, 95% CI; baseline = Run-leaning):
+                                                est  2.5 % 97.5 %
+relevel(style, "Run-leaning")Pass-first      0.0504 0.0309 0.0699
+relevel(style, "Run-leaning")Tempo / shotgun 0.0386 0.0033 0.0739
+
+Pairwise differences, team-level bootstrap 95% CI (B = 2000 ):
+                                               contrast     est    b_lo   b_hi
+Pass-first - Run-leaning       Pass-first - Run-leaning 0.04818  0.0278 0.0677
+Tempo/shotgun - Run-leaning Tempo/shotgun - Run-leaning 0.04374 -0.0069 0.0780
+Pass-first - Tempo/shotgun   Pass-first - Tempo/shotgun 0.00444 -0.0313 0.0537
+
+Pass-first minus run-leaning, in points per game (x 62 plays): 2.99  [ 1.72 , 4.2 ]

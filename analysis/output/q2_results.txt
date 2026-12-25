@@ -1,0 +1,209 @@
+Plays: 328128  pass rate: 0.611  train: 261980  test: 66148  test pass rate: 0.602 
+Shotgun pass rate: 0.756  under center: 0.326 
+
+Logistic regression summary:
+                                           Estimate Std. Error z value
+(Intercept)                               -2.10e+00   1.18e-01  -17.82
+factor(down)2                              3.32e-01   6.29e-02    5.28
+factor(down)3                              8.90e-01   6.38e-02   13.95
+factor(down)4                              6.50e-01   7.69e-02    8.45
+log(ydstogo)                               6.28e-01   2.61e-02   24.03
+yardline_100                              -3.66e-04   2.35e-04   -1.56
+factor(qtr)2                              -4.68e-02   2.12e-02   -2.21
+factor(qtr)3                              -4.15e-01   3.69e-02  -11.25
+factor(qtr)4                              -7.08e-01   5.15e-02  -13.74
+factor(qtr)5                              -6.64e-01   7.59e-02   -8.75
+game_seconds_remaining                    -2.45e-04   1.93e-05  -12.66
+score_differential                        -1.29e-02   1.48e-03   -8.70
+shotgun                                    1.31e+00   9.90e-03  132.39
+no_huddle                                  2.69e-01   1.69e-02   15.94
+posteam_timeouts_remaining                -1.82e-01   8.12e-03  -22.37
+defteam_timeouts_remaining                 4.69e-02   8.27e-03    5.66
+goal_to_go                                 1.41e-01   2.45e-02    5.74
+wp                                        -1.29e+00   8.47e-02  -15.25
+I(wp^2)                                   -7.00e-01   6.92e-02  -10.11
+spread                                     1.56e-02   8.04e-04   19.45
+total_line                                 2.38e-02   1.05e-03   22.64
+home                                       1.15e-01   1.01e-02   11.33
+prior_pass_rate                            1.44e+00   1.07e-01   13.49
+factor(down)2:log(ydstogo)                 1.34e-01   2.81e-02    4.77
+factor(down)3:log(ydstogo)                 6.21e-01   3.06e-02   20.29
+factor(down)4:log(ydstogo)                 1.03e+00   7.02e-02   14.65
+game_seconds_remaining:score_differential  2.75e-05   5.90e-07   46.66
+                                           Pr(>|z|)
+(Intercept)                                5.37e-71
+factor(down)2                              1.32e-07
+factor(down)3                              3.16e-44
+factor(down)4                              2.95e-17
+log(ydstogo)                              1.27e-127
+yardline_100                               1.20e-01
+factor(qtr)2                               2.72e-02
+factor(qtr)3                               2.21e-29
+factor(qtr)4                               5.70e-43
+factor(qtr)5                               2.06e-18
+game_seconds_remaining                     9.64e-37
+score_differential                         3.22e-18
+shotgun                                    0.00e+00
+no_huddle                                  3.40e-57
+posteam_timeouts_remaining                8.12e-111
+defteam_timeouts_remaining                 1.48e-08
+goal_to_go                                 9.24e-09
+wp                                         1.59e-52
+I(wp^2)                                    4.93e-24
+spread                                     3.14e-84
+total_line                                1.88e-113
+home                                       9.52e-30
+prior_pass_rate                            1.90e-41
+factor(down)2:log(ydstogo)                 1.85e-06
+factor(down)3:log(ydstogo)                 1.71e-91
+factor(down)4:log(ydstogo)                 1.44e-48
+game_seconds_remaining:score_differential  0.00e+00
+
+Tree: best cp 5e-04  leaves: 36 
+null device 
+          1 
+
+Boosting tuning (validate 2022-2023):
+   max_depth  eta min_child_weight best_iter val_logloss
+9          7 0.05               20       180      0.5068
+12         7 0.10               20        71      0.5069
+6          7 0.10                1        63      0.5069
+3          7 0.05                1       187      0.5069
+2          5 0.05                1       302      0.5079
+8          5 0.05               20       302      0.5080
+11         5 0.10               20       152      0.5082
+5          5 0.10                1       146      0.5083
+10         3 0.10               20       410      0.5100
+1          3 0.05                1       758      0.5100
+7          3 0.05               20       921      0.5103
+4          3 0.10                1       434      0.5105
+
+Test performance 2024-2025:
+                                        Accuracy    AUC LogLoss  Brier
+Always predict pass                       0.6025 0.5000  0.6722 0.2396
+Logistic regression                       0.7297 0.7940  0.5379 0.1804
+LDA                                       0.7189 0.7794  0.5604 0.1894
+Classification tree (pruned)              0.7342 0.7923  0.5364 0.1794
+Gradient boosting                         0.7386 0.8153  0.5084 0.1710
+Gradient boosting, no shotgun/no-huddle   0.7126 0.7927  0.5278 0.1795
+xpass available for 66148 of 66148 
+                                     Accuracy    AUC LogLoss  Brier
+Gradient boosting (plays with xpass)   0.7386 0.8153  0.5084 0.1710
+nflfastR xpass benchmark               0.7149 0.7983  0.5212 0.1772
+
+Permutation importance (log-loss increase):
+                      down                    ydstogo 
+                    0.1001                     0.0798 
+                   shotgun                         wp 
+                    0.0699                     0.0348 
+    half_seconds_remaining     game_seconds_remaining 
+                    0.0163                     0.0105 
+              yardline_100                     spread 
+                    0.0100                     0.0023 
+                total_line                  no_huddle 
+                    0.0017                     0.0015 
+        score_differential posteam_timeouts_remaining 
+                    0.0012                     0.0009 
+                goal_to_go            prior_pass_rate 
+                    0.0008                     0.0003 
+                       qtr                       home 
+                    0.0002                     0.0001 
+defteam_timeouts_remaining 
+                    0.0001 
+
+Calibration (boosting, test):
+# A tibble: 10 × 4
+   bin         pred    obs     n
+   <fct>      <dbl>  <dbl> <int>
+ 1 [0,0.1]   0.0603 0.0723  1327
+ 2 (0.1,0.2] 0.155  0.164   3198
+ 3 (0.2,0.3] 0.253  0.253   5008
+ 4 (0.3,0.4] 0.355  0.358   8222
+ 5 (0.4,0.5] 0.442  0.420   5740
+ 6 (0.5,0.6] 0.557  0.533   7084
+ 7 (0.6,0.7] 0.646  0.602   7379
+ 8 (0.7,0.8] 0.752  0.724   6909
+ 9 (0.8,0.9] 0.850  0.835   7257
+10 (0.9,1]   0.954  0.951  14024
+
+By situation:
+# A tibble: 6 × 4
+  sit               n pass_rate accuracy
+  <chr>         <int>     <dbl>    <dbl>
+1 1st down      28902     0.496    0.670
+2 2nd & 1-2      2318     0.327    0.757
+3 2nd & 3-6      6505     0.505    0.672
+4 2nd & 7+      13148     0.729    0.768
+5 3rd/4th & 1-2  3728     0.391    0.729
+6 3rd/4th & 3+  11547     0.903    0.915
+
+Team-seasons: 320  cor(unpred, EPA): 0.17  neutral: 0.01 
+
+EPA/play on unpredictability:
+                                              est     se      p   n     r2
+(1) unpredictability + PROE                0.4994 0.1343 0.0002 320 0.0419
+(2) + opponent defense + season FE         0.4521 0.1303 0.0006 320 0.1519
+(3) + last season's EPA/play               0.4405 0.1228 0.0004 288 0.3197
+(4) neutral situations only, full controls 0.0617 0.1376 0.6544 288 0.2281
+         Estimate Std. Error t value Pr(>|t|)
+unpred      0.440     0.1228    3.59 3.97e-04
+proe        0.167     0.1079    1.55 1.23e-01
+opp_def     1.331     0.2739    4.86 1.97e-06
+prev_epa    0.397     0.0514    7.72 2.21e-13
+SD of unpredictability: 0.0369  implied EPA/play per SD (model 3): 0.0163 
+
+Silhouette k=2..8: 0.181 0.168 0.137 0.142 0.142 0.14 0.139 
+WSS k=1..8: 2552 2055 1803 1643 1508 1404 1324 1258 
+
+K = 3  cluster centers (raw):
+  cluster   n p_1st p_2long p_2med p_short p_3long shotgun no_huddle    proe
+1       1 150 0.513   0.741  0.568   0.426   0.957   0.638    0.0696  0.0259
+2       2  26 0.450   0.732  0.456   0.277   0.884   0.847    0.2424 -0.0866
+3       3 144 0.467   0.647  0.456   0.324   0.922   0.595    0.0664 -0.0113
+       epa mean_season
+1  0.03920        2020
+2  0.03477        2022
+3 -0.00898        2021
+
+ANOVA EPA ~ cluster:
+Analysis of Variance Table
+
+Response: epa
+           Df  Sum Sq  Mean Sq F value    Pr(>F)    
+cluster     2 0.17931 0.089655  12.894 4.135e-06 ***
+Residuals 317 2.20424 0.006953                      
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Analysis of Variance Table
+
+Response: epa
+                Df  Sum Sq  Mean Sq F value    Pr(>F)    
+cluster          2 0.17931 0.089655 12.8945 4.189e-06 ***
+factor(season)   9 0.06272 0.006969  1.0022    0.4381    
+Residuals      308 2.14152 0.006953                      
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Cluster x era table:
+   
+    2016-20 2021-25
+  1      87      63
+  2       8      18
+  3      65      79
+Agreement k-means vs Ward hierarchical (adj. table):
+   ward
+km    1   2   3
+  1 149   1   0
+  2   8  11   7
+  3  50  94   0
+PC loadings:
+            PC1   PC2
+p_1st     -0.36  0.22
+p_2long   -0.31  0.34
+p_2med    -0.43  0.17
+p_short   -0.39  0.10
+p_3long   -0.36 -0.05
+shotgun    0.10  0.68
+no_huddle  0.11  0.50
+proe      -0.53 -0.29
+  PC1   PC2   PC3 
+0.311 0.205 0.113 

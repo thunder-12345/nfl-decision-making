@@ -1,0 +1,21 @@
+# Course materials (not ours to redistribute)
+Examples_Final_Project/
+Final_Project.pdf
+
+# Large / regenerable data (run analysis/00_download.R)
+analysis/data/
+*.rds
+
+# Office lock files, OS and tooling junk
+~$*
+.DS_Store
+Rplots.pdf
+.Rhistory
+.RData
+node_modules/
+build/package-lock.json
+
+# Speaker notes (kept local)
+NFL_Speaker_Notes*
+build/notes.js
+build/scripts.js

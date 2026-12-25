@@ -1,0 +1,294 @@
+Team-seasons: 352 
+
+Descriptives:
+                mean    sd    min    max
+win_pct        0.500 0.191  0.000  0.938
+off_pass_epa   0.038 0.103 -0.247  0.305
+off_rush_epa  -0.042 0.063 -0.216  0.110
+def_pass_epa  -0.039 0.084 -0.270  0.226
+def_rush_epa   0.041 0.057 -0.130  0.184
+to_margin_pg   0.000 0.518 -1.625  1.294
+st_epa_pg      0.000 0.913 -2.508  3.079
+pen_yds_pg    53.131 8.539 33.375 82.875
+sacks_avoided  0.937 0.018  0.872  0.979
+sack_rate_def  0.062 0.013  0.025  0.107
+third_conv     0.398 0.049  0.258  0.527
+pass_pg       38.109 3.491 28.588 47.062
+rush_pg       24.194 2.707 17.000 33.312
+
+Correlations with win%:
+ off_pass_epa  to_margin_pg  def_pass_epa    third_conv  off_rush_epa 
+        0.702         0.676         0.566         0.558         0.436 
+sacks_avoided  def_rush_epa sack_rate_def     st_epa_pg    pen_yds_pg 
+        0.435         0.287         0.267         0.266        -0.019 
+
+League pass share of designed plays: 0.611 
+
+LOSO model comparison:
+                         Model        R2   RMSE    MAE
+1       Predict league average -5.10e-07 0.1907 0.1584
+2          OLS (10 predictors)  8.00e-01 0.0852 0.0677
+3                        Ridge  7.99e-01 0.0855 0.0681
+4                        Lasso  8.00e-01 0.0852 0.0677
+5    Elastic net (alpha = 0.5)  8.00e-01 0.0852 0.0677
+6           GAM (smooth terms)  7.98e-01 0.0857 0.0680
+7                Random forest  7.40e-01 0.0972 0.0774
+8  Gradient boosting (xgboost)  7.69e-01 0.0916 0.0733
+9     Points differential only  8.09e-01 0.0834 0.0663
+10         PCR (10 components)  8.00e-01 0.0852 0.0677
+PCR RMSE by k: 0.1041 0.0944 0.0946 0.0911 0.0896 0.0898 0.09 0.0888 0.0886 0.0852 
+
+PCA variance explained:
+                         PC1   PC2   PC3   PC4   PC5   PC6   PC7   PC8   PC9
+Proportion of Variance 0.292 0.178 0.124 0.103 0.081 0.067 0.060 0.047 0.033
+Cumulative Proportion  0.292 0.470 0.594 0.697 0.777 0.844 0.904 0.951 0.984
+                        PC10
+Proportion of Variance 0.016
+Cumulative Proportion  1.000
+PC1/PC2 loadings:
+                PC1   PC2
+off_pass_epa  -0.50 -0.20
+off_rush_epa  -0.36 -0.18
+def_pass_epa  -0.24  0.59
+def_rush_epa  -0.09  0.42
+to_margin_pg  -0.41  0.18
+st_epa_pg     -0.13 -0.08
+pen_yds_pg     0.00  0.04
+sacks_avoided -0.38 -0.05
+sack_rate_def -0.11  0.54
+third_conv    -0.46 -0.27
+
+Lasso (full data) lambda.min 0.000504  nonzero: 10  lambda.1se nonzero: 9 
+11 x 1 sparse Matrix of class "dgCMatrix"
+              lambda.1se
+(Intercept)   0.37130311
+off_pass_epa  0.81729435
+off_rush_epa  0.24685651
+def_pass_epa  0.78886215
+def_rush_epa  0.29541316
+to_margin_pg  0.05900453
+st_epa_pg     0.02310027
+pen_yds_pg    .         
+sacks_avoided 0.05617273
+sack_rate_def 0.04341382
+third_conv    0.17799593
+
+Standardized OLS (pp win% per SD):
+
+Call:
+lm(formula = reformulate(X10, "I(100 * win_pct)"), data = tsz)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-21.1087  -5.4607   0.0172   5.3542  27.3072 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)    50.0094     0.4489 111.413  < 2e-16 ***
+off_pass_epa    8.7113     0.8628  10.096  < 2e-16 ***
+off_rush_epa    2.0082     0.5408   3.713 0.000239 ***
+def_pass_epa    6.5950     0.6417  10.278  < 2e-16 ***
+def_rush_epa    2.7037     0.4918   5.497 7.58e-08 ***
+to_margin_pg    2.9943     0.6380   4.693 3.90e-06 ***
+st_epa_pg       3.1435     0.4663   6.741 6.73e-11 ***
+pen_yds_pg     -1.0623     0.4776  -2.224 0.026789 *  
+sacks_avoided   0.5813     0.5382   1.080 0.280848    
+sack_rate_def   0.9096     0.5530   1.645 0.100907    
+third_conv      1.0979     0.7826   1.403 0.161556    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 8.421 on 341 degrees of freedom
+Multiple R-squared:  0.811,	Adjusted R-squared:  0.8055 
+F-statistic: 146.3 on 10 and 341 DF,  p-value: < 2.2e-16
+
+
+Raw OLS:
+
+Call:
+lm(formula = f10, data = ts)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-0.211087 -0.054607  0.000172  0.053542  0.273072 
+
+Coefficients:
+                Estimate Std. Error t value Pr(>|t|)    
+(Intercept)    0.1150345  0.2832161   0.406 0.684871    
+off_pass_epa   0.8497236  0.0841636  10.096  < 2e-16 ***
+off_rush_epa   0.3175187  0.0855097   3.713 0.000239 ***
+def_pass_epa   0.7869244  0.0765644  10.278  < 2e-16 ***
+def_rush_epa   0.4751741  0.0864401   5.497 7.58e-08 ***
+to_margin_pg   0.0578322  0.0123227   4.693 3.90e-06 ***
+st_epa_pg      0.0344334  0.0051081   6.741 6.73e-11 ***
+pen_yds_pg    -0.0012440  0.0005593  -2.224 0.026789 *  
+sacks_avoided  0.3302056  0.3057092   1.080 0.280848    
+sack_rate_def  0.6927829  0.4211638   1.645 0.100907    
+third_conv     0.2262723  0.1612888   1.403 0.161556    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.08421 on 341 degrees of freedom
+Multiple R-squared:  0.811,	Adjusted R-squared:  0.8055 
+F-statistic: 146.3 on 10 and 341 DF,  p-value: < 2.2e-16
+
+
+Pass/rush coefficient ratios (bootstrap B=2000, percentile CIs):
+          spec b_pass_off b_rush_off b_pass_def b_rush_def off_ratio off_lo
+1      perplay     107.67      48.41      99.70      47.47     2.224  1.617
+2      pergame       2.88       2.23       2.70       2.10     1.290  0.951
+3  perplay_vol      97.83      38.16      96.05      27.41     2.564  1.654
+4 neutral_play      81.55      59.21      81.26      49.63     1.377  0.982
+5 neutral_game       4.30       4.64       4.38       4.07     0.927  0.675
+6  neutral_vol      71.88      68.83      76.53      54.98     1.044  0.719
+  off_hi def_ratio def_lo def_hi p_off_le1 p_def_le1    r2
+1   3.47      2.10  1.416   3.67     0.000    0.0000 0.764
+2   1.98      1.29  0.885   2.15     0.053    0.1000 0.762
+3   5.06      3.50  1.840  15.79     0.000    0.0075 0.775
+4   2.10      1.64  1.081   2.85     0.034    0.0075 0.651
+5   1.34      1.08  0.737   1.75     0.659    0.3505 0.662
+6   1.53      1.39  0.922   2.30     0.415    0.0630 0.666
+
+Avg plays/game: pass 38.1  rush 24.2 
++0.10 EPA/play effect (per-play model):  pass off 10.77  rush off 4.84  pass def 9.97  rush def 4.75 
++1 EPA/game effect (per-game model):      pass off 2.88  rush off 2.23  pass def 2.7  rush def 2.1 
+Implied +0.10/play at avg volume (per-game model): pass off 10.96  rush off 5.4  pass def 10.3  rush def 5.08 
+Volume share explanation: pass/rush volume ratio 1.58 
+
+Cor of rush plays/game with win%: 0.405  neutral-only: -0.074 
+Cor of pass plays/game with win%: -0.168  neutral-only: 0.182 
+
+Call:
+lm(formula = I(100 * win_pct) ~ off_pass_epa + off_rush_epa + 
+    def_pass_epa + def_rush_epa + pass_pg + rush_pg + pass_faced_pg + 
+    rush_faced_pg, data = ts)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-22.8321  -6.2441  -0.2928   6.4052  29.7546 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)    55.8009    19.6081   2.846 0.004696 ** 
+off_pass_epa   97.8322     6.1227  15.979  < 2e-16 ***
+off_rush_epa   38.1588    10.1806   3.748 0.000209 ***
+def_pass_epa   96.0456     6.6939  14.348  < 2e-16 ***
+def_rush_epa   27.4144    10.6936   2.564 0.010784 *  
+pass_pg        -0.2730     0.1867  -1.462 0.144536    
+rush_pg        -0.0749     0.2687  -0.279 0.780601    
+pass_faced_pg   0.5774     0.2256   2.560 0.010906 *  
+rush_faced_pg  -0.6252     0.3101  -2.017 0.044525 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 9.16 on 343 degrees of freedom
+Multiple R-squared:  0.7751,	Adjusted R-squared:  0.7699 
+F-statistic: 147.8 on 8 and 343 DF,  p-value: < 2.2e-16
+
+
+Era interaction F-test:
+Analysis of Variance Table
+
+Model 1: win_pct ~ off_pass_epa + off_rush_epa + def_pass_epa + def_rush_epa + 
+    to_margin_pg + st_epa_pg + pen_yds_pg + sacks_avoided + sack_rate_def + 
+    third_conv
+Model 2: win_pct ~ off_pass_epa + off_rush_epa + def_pass_epa + def_rush_epa + 
+    to_margin_pg + st_epa_pg + pen_yds_pg + sacks_avoided + sack_rate_def + 
+    third_conv + era + off_pass_epa:era + off_rush_epa:era + 
+    def_pass_epa:era + def_rush_epa:era
+  Res.Df    RSS Df Sum of Sq      F Pr(>F)
+1    341 2.4184                           
+2    336 2.4066  5  0.011792 0.3293 0.8952
+                              Estimate Std. Error     t value  Pr(>|t|)
+era2020-2025              -0.013730454 0.01842947 -0.74502719 0.4567761
+off_pass_epa:era2020-2025  0.057486443 0.10129551  0.56751227 0.5707452
+off_rush_epa:era2020-2025 -0.008614258 0.17131650 -0.05028271 0.9599270
+def_pass_epa:era2020-2025  0.003008673 0.11911181  0.02525923 0.9798632
+def_rush_epa:era2020-2025 -0.037280734 0.18267269 -0.20408489 0.8384107
+
+Std coefs by era:
+      off_pass_epa off_rush_epa def_pass_epa def_rush_epa to_margin_pg
+early          8.8         2.11         6.78         2.72         3.64
+late           8.6         1.93         6.47         2.26         2.07
+      st_epa_pg pen_yds_pg sacks_avoided sack_rate_def third_conv
+early      3.68      -0.86          0.45          0.52      -0.07
+late       2.63      -1.41          0.57          1.40       2.36
+
+Year-to-year correlation (stability):
+ off_pass_epa    third_conv    pen_yds_pg       win_pct sacks_avoided 
+        0.408         0.388         0.387         0.359         0.344 
+ off_rush_epa     st_epa_pg  def_rush_epa  def_pass_epa sack_rate_def 
+        0.310         0.308         0.273         0.264         0.170 
+ to_margin_pg 
+        0.166 
+
+Next-season LOSO R2: this year's win% only 0.126  10 measures OLS 0.137  lasso 0.137  RMSE 0.177 
+
+Call:
+lm(formula = reformulate(X10, "win_next"), data = {
+    d <- nxt
+    d[X10] <- scale(d[X10])
+    d
+})
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.37687 -0.12355  0.00315  0.11599  0.39621 
+
+Coefficients:
+               Estimate Std. Error t value Pr(>|t|)    
+(Intercept)    0.500103   0.009831  50.869  < 2e-16 ***
+off_pass_epa   0.059458   0.019332   3.076  0.00229 ** 
+off_rush_epa   0.015619   0.011834   1.320  0.18789    
+def_pass_epa   0.014964   0.014059   1.064  0.28799    
+def_rush_epa   0.012026   0.010707   1.123  0.26221    
+to_margin_pg  -0.003999   0.014312  -0.279  0.78011    
+st_epa_pg      0.019777   0.010288   1.922  0.05548 .  
+pen_yds_pg    -0.011869   0.010561  -1.124  0.26191    
+sacks_avoided  0.021178   0.011798   1.795  0.07362 .  
+sack_rate_def  0.016300   0.012065   1.351  0.17768    
+third_conv    -0.013864   0.017469  -0.794  0.42802    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.1759 on 309 degrees of freedom
+Multiple R-squared:  0.1812,	Adjusted R-squared:  0.1547 
+F-statistic: 6.838 on 10 and 309 DF,  p-value: 1.186e-09
+
+
+GAM summary (full data):
+
+Family: gaussian 
+Link function: identity 
+
+Formula:
+win_pct ~ s(off_pass_epa, k = 4) + s(off_rush_epa, k = 4) + s(def_pass_epa, 
+    k = 4) + s(def_rush_epa, k = 4) + s(to_margin_pg, k = 4) + 
+    s(st_epa_pg, k = 4) + s(pen_yds_pg, k = 4) + s(sacks_avoided, 
+    k = 4) + s(sack_rate_def, k = 4) + s(third_conv, k = 4)
+
+Parametric coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 0.500094   0.004427     113   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Approximate significance of smooth terms:
+                   edf Ref.df       F  p-value    
+s(off_pass_epa)  1.000  1.000 109.307  < 2e-16 ***
+s(off_rush_epa)  2.036  2.447   7.400 0.000531 ***
+s(def_pass_epa)  1.428  1.725  60.397  < 2e-16 ***
+s(def_rush_epa)  1.000  1.000  34.486  < 2e-16 ***
+s(to_margin_pg)  1.444  1.750  14.748 4.82e-05 ***
+s(st_epa_pg)     1.576  1.933  24.424  < 2e-16 ***
+s(pen_yds_pg)    1.000  1.000   5.441 0.020258 *  
+s(sacks_avoided) 1.000  1.000   0.910 0.340871    
+s(sack_rate_def) 2.053  2.476   1.721 0.125463    
+s(third_conv)    1.809  2.212   1.553 0.199857    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+R-sq.(adj) =  0.811   Deviance explained = 81.9%
+-REML = -330.73  Scale est. = 0.0068972  n = 352
+pdf 
+  2 
