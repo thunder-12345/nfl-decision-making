@@ -14,5 +14,13 @@ keep <- c("game_id","season","week","season_type","posteam","defteam","home_team
   "special_teams_play","qb_dropback","yards_gained","roof","temp","wind","play_type_nfl","desc","total_home_score","total_away_score","posteam_score","defteam_score","home_coach","away_coach")
 keep <- intersect(keep, names(pbp))
 pbp <- pbp[, keep]
+dir.create("data", showWarnings = FALSE)   # data/ is not committed
 saveRDS(pbp, "data/pbp_2015_2025.rds")
 cat("saved", length(keep), "columns\n"); print(table(pbp$season, pbp$season_type))
+
+# nfl4th's precomputed fourth-down values, the benchmark in 03_q3_fourthdown.R
+nfl4th_url <- "https://github.com/nflverse/nfl4th/releases/download/nfl4th_infrastructure/pre_computed_go_boost.rds"
+go_boost <- readRDS(url(nfl4th_url))
+stopifnot(c("game_id", "play_id", "go_boost", "go_boost_lo", "go_boost_hi") %in% names(go_boost))
+saveRDS(go_boost, "data/nfl4th_go_boost.rds")
+cat("saved", nrow(go_boost), "nfl4th fourth downs\n")
